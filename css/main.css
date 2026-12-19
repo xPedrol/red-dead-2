@@ -17,7 +17,7 @@
 .clients__texts{align-self:flex-end}
 .clients__logos__swiper__slide{aspect-ratio:1.55!important;overflow:hidden;clip-path:polygon(0 3%,98% 0,100% 97%,2% 100%)}
 .clients__logos img{inset:0;object-fit:cover!important;width:100%!important;height:100%!important}
-.woods{z-index:1;filter:brightness(.88)}
+.woods{opacity:0;pointer-events:none;background:#140d08 url(../startmata.jpg) center/cover}
 .about__title{color:#fff0d9}
 .final-art{opacity:.33;mix-blend-mode:multiply;object-position:75% 40%;pointer-events:none}
 .cinema{height:420vh;position:relative;margin-bottom:-100vh;pointer-events:none;--accent:#ff603e}
@@ -157,8 +157,8 @@ html,body,body *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2
 
 #historia{height:800vh;scroll-snap-type:none}
 #historia .prints img{transition:none!important}
-#fogueira{position:relative;height:650vh;margin-bottom:-100vh;pointer-events:none;color:#ffecd1}
-.hearth{position:sticky;top:0;height:100vh;overflow:hidden;background:#1c0e09;isolation:isolate;clip-path:polygon(0 var(--cutL,100%),100% var(--cutR,100%),100% 100%,0 100%);pointer-events:auto}
+#fogueira{position:relative;height:810svh;margin-bottom:-100svh;pointer-events:none;color:#ffecd1}
+.hearth{position:sticky;top:0;height:100svh;overflow:hidden;background:#1c0e09;isolation:isolate;clip-path:polygon(0 var(--cutL,100%),100% var(--cutR,100%),100% 100%,0 100%);pointer-events:auto}
 .hearth-stage,.hearth-stage canvas,.hearth-shade,.horizons,.horizons img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .horizons img{object-position:50% 45%}
 .hearth-shade{background:linear-gradient(to bottom,#170a0a48 0%,#13060912 26%,#100a0aae 59%,#0c0808f8 84%,#090606 100%),radial-gradient(ellipse at center,transparent 25%,#0904088a)}
@@ -166,8 +166,7 @@ html,body,body *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2
 #fogueira .legend a{pointer-events:auto}
 .hearth .memories{display:none}
 @media(max-width:1023px){
-#fogueira{height:650svh;margin:0}
-.hearth{height:100svh}
+
 #historia{height:800svh}
 }
 @media(min-width:1024px){#historia{margin-top:100vh}#colt .scenery{filter:saturate(.83) brightness(.63)}}
@@ -189,8 +188,12 @@ html[data-template=homepage] .root .wrapper main .stories{--pin-spacing:2.1;--pi
 @media(min-width:1024px){#mosaico{height:240vh}}
 
 /* Rostos do Oeste */
-#gangue{position:relative;background:#350705;color:#ffedcf;pointer-events:auto}
-.album{overflow:hidden}
+#gangue{position:relative;color:#ffedcf;pointer-events:auto}
+.album{overflow:hidden;background:#350705}
+@media(prefers-reduced-motion:reduce){
+ #fogueira{height:650svh;margin-bottom:0}
+ .woods{display:none}
+}
 .leaf{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding-left:10vw;height:100svh;background:#bd1a0b}
 .leaf:before,.leaf:after{content:"";position:absolute;inset:0;z-index:-1}
 .leaf:before{background:var(--scene) center/cover;filter:grayscale(1);mix-blend-mode:multiply;opacity:.84}

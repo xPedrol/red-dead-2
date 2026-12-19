@@ -49,7 +49,7 @@ if(!a)return
 e.preventDefault();e.stopImmediatePropagation()
 const href=a.getAttribute('href')||['#inicio','#diario','trailer.mp4'][[...document.querySelectorAll('.contact__item')].indexOf(a)]
 if(href==='trailer.mp4'){let v=document.querySelector('.player__video');v.requestFullscreen();v.play();return}
-const go=()=>{const el=document.querySelector(href);const y=el.getBoundingClientRect().top+scrollY;const target=y+(el.id==='colt'?innerHeight*.45:el.id==='fogueira'?innerHeight*.5:el.id==='historia'?0:el.matches('.cinema')?innerHeight*(innerWidth>=1024?1:1.27):innerWidth>=1024&&['#historia','#mundo','#diario'].includes(href)?el.offsetHeight*(href==='#diario'?.405:.48):0);if(target>y&&innerWidth>=1024&&!el.matches(".cinema,#historia,#colt,#fogueira")){window.main.scroller.scrollTop(y+60);setTimeout(()=>window.main.scroller.scrollTop(target),190)}else window.main.scroller.scrollTop(target)};if(a.closest('.navbar__wrapper')){document.querySelector('.navbar__togglebar__toggle').click();setTimeout(go,1250)}else go()
+const go=()=>{const el=document.querySelector(href);const y=el.getBoundingClientRect().top+scrollY;const target=y+(el.id==='colt'?innerHeight*.45:el.id==='fogueira'?innerHeight*.5:el.id==='historia'?0:el.matches('.cinema')?innerHeight*(innerWidth>=1024?1:1.27):innerWidth>=1024&&href==='#diario'?el.offsetHeight*.405:0);if(target>y&&innerWidth>=1024&&!el.matches(".cinema,#historia,#colt,#fogueira")){window.main.scroller.scrollTop(y+60);setTimeout(()=>window.main.scroller.scrollTop(target),190)}else window.main.scroller.scrollTop(target)};if(a.closest('.navbar__wrapper')){document.querySelector('.navbar__togglebar__toggle').click();setTimeout(go,1250)}else go()
 },true)
 
 const reel=document.querySelector('.player__video')
@@ -90,7 +90,7 @@ addEventListener('scroll',update,{passive:true});addEventListener('resize',updat
 const watch=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(isIntersecting&&!reduce)target.play().catch(()=>{});else target.pause()
 }))
-document.querySelectorAll('.woods,.cinema video,.hero__bg>figure>video').forEach(el=>watch.observe(el))
+document.querySelectorAll('.cinema video,.hero__bg>figure>video').forEach(el=>watch.observe(el))
 const viewer=document.querySelector('#viewer'),frames=[...document.querySelectorAll('[data-art]')];let current=0
 let inMosaic=false;function view(i,fromMosaic=inMosaic){inMosaic=fromMosaic;const frames=inMosaic?[...document.querySelectorAll(".montage button")]:[...document.querySelectorAll("[data-art]")];
  current=(i+frames.length)%frames.length
@@ -152,8 +152,14 @@ function selectLeaf(page){
  exposure.pause()
 }
 function turnPage(){
- if(stillAlbum.matches)return selectLeaf(-1)
  const bounds=album.getBoundingClientRect()
+ const book=album.firstElementChild
+ const height=leaves[0].offsetHeight
+ const approach=stillAlbum.matches?0:clampProgress(bounds.top/height)
+ book.style.translate='0 '+(-approach*height)+'px'
+ book.style.opacity=1-smooth(clampProgress(approach/.68))
+ book.style.visibility=approach>=.68?'hidden':'visible'
+ if(stillAlbum.matches)return selectLeaf(-1)
  if(bounds.bottom<0||bounds.top>innerHeight)return
  const distance=bounds.height-album.firstElementChild.offsetHeight
  if(distance<1)return selectLeaf(-1)
