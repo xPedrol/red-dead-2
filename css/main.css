@@ -41,8 +41,7 @@
 /* Keep the opening video behind the incoming dawn wipe. */
 #inicio{--extra-height:100vh}
 #inicio + #sol{margin-top:-100vh}
-.cinema{height:365svh;margin-bottom:0}
-.screen{height:100svh}
+.cinema{height:365vh;margin-bottom:0}
 .print{clip-path:polygon(62% 0,100% 0,100% 100%,64% 100%,40% 30%)}
 .print img{object-position:54% 50%}
 .clients__texts{align-self:start}
