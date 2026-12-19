@@ -16,7 +16,17 @@ const musicGestures=new AbortController()
 function startMusic(){
   track.play().catch(()=>{if(track.paused)button.textContent='♫ Som'})
 }
+// A roda do mouse pode rolar a página sem liberar áudio no navegador.
+button.disabled=true
+function onFirstScroll(){
+  if(scrollY<=0)return
+  window.removeEventListener('scroll',onFirstScroll)
+  button.disabled=false
+  startMusic()
+}
+window.addEventListener('scroll',onFirstScroll,{passive:true})
 function unlockMusic(event){
+  if(button.disabled)return
   if(button.contains(event.target)||!track.paused)return
   startMusic()
 }
@@ -33,7 +43,6 @@ track.onplay=()=>{
   button.textContent='Ⅱ Pausar'
 }
 track.onpause=()=>button.textContent='♫ Som'
-startMusic()
 document.addEventListener('click',e=>{
 const shot=e.target.closest('[data-art]');if(shot){e.preventDefault();e.stopImmediatePropagation();view(+shot.dataset.art,false);return}const a=e.target.closest('a[href^="#"],.contact__item')
 if(!a)return
