@@ -1,0 +1,5 @@
+const fs=require('fs')
+process.chdir(require('path').resolve(__dirname,'..'))
+require('esbuild').buildSync({entryPoints:['src/experience.js'],loader:{'.mp3':'dataurl','.jpg':'dataurl'},bundle:true,outfile:'experience.js',minify:true,format:'iife',target:'es2020',legalComments:'none'})
+const js=fs.readFileSync('experience.js','utf8').replace('__POSTER__',fs.readFileSync('src/fallback1280.png','base64')).replace('__GLB__',fs.readFileSync('Paterson.glb','base64'))
+fs.writeFileSync('experience.js',js)

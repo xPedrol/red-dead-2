@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="0 0 48 56">
+ <defs>
+  <linearGradient id="brass">
+   <stop stop-color="#734223"/><stop offset=".15" stop-color="#ffdc91"/><stop offset=".36" stop-color="#c88b41"/><stop offset=".82" stop-color="#875128"/><stop offset="1" stop-color="#efbf68"/>
+  </linearGradient>
+ </defs>
+ <g stroke="#21150e" stroke-width="1.6" stroke-linejoin="round">
+  <path fill="#ff7816" d="M16 19C7 15 17 9 15 1c3 2 6 6 6 9l2-3c4 9-2 13-7 12Z"/>
+  <path fill="#fff5aa" stroke="none" d="M18 19c-5-3 1-7 0-10 5 5 3 9 0 10Z"/>
+  <path fill="url(#brass)" d="M29 29l5-16 8 3q4 1 3 5l-3 9q-1 3-5 2Z"/>
+  <path fill="#352622" d="M29 29q0-9 5-16l2 1-4 16Z"/>
+  <path fill="#c5b8a1" d="M11 31V19h13v12Z"/>
+  <circle cx="26" cy="24" r="4" fill="#60554b"/>
+  <rect x="6" y="29" width="26" height="24" rx="4" fill="url(#brass)"/>
+  <path stroke="#ffe1a3" stroke-width="1" d="M8 32h21M9 50h19"/>
+ </g>
+ <path fill="#472715" d="m19 34 2 5 5 .5-4 3.5 1 5-4-3-5 3 1-5-4-3.5 6-.5Z"/>
+ <path stroke="#241d15" stroke-width="2.4" stroke-linecap="round" d="M15 22h.1m4 0h.1M15 26h.1m4 0h.1"/>
+</svg>

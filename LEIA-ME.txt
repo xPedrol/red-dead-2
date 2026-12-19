@@ -1,0 +1,15 @@
+# Red Dead Redemption II
+Abra index.html no Chrome ou Edge. Far From Any Road começa a 8% do volume e 92% da velocidade após a abertura. Se o navegador bloquear, clique ou toque na página. A rolagem amplia o vídeo e o clique no player abre o trailer. O controle de música é independente do vídeo.
+
+Teste privado. Layout, CSS e scripts adaptados do material da Monument fornecido pelo usuário e da estrutura inicial de https://monument.tv/. As fontes originais usam o Adobe Fonts online. Anton (OFL), Georgia e fontes do sistema são alternativas offline.
+Imagens e vídeos de Red Dead Redemption 2 e Red Dead Online, Rockstar Games. Fontes em urls.txt. A música vem de ms.mp3, fornecido pelo usuário. Nenhum direito de publicação é concedido.
+
+Versão visual. As cinco montagens usam trechos distintos do trailer de PC e do trailer de Red Dead Online na Steam. O trailer de lançamento fica reservado ao player. Os vídeos estão sem diálogo durante a experiência. Abra as fotos em Luz & Sombra e navegue pelas setas ou deslize no celular. Esc fecha a galeria.
+
+O menu Paterson leva ao modelo 3D. A rolagem controla a vista explodida artística e a remontagem. As barras inferiores permitem saltar entre enquadramentos. Segure o botão esquerdo e arraste para girar. Clique duas vezes para restaurar a vista. O toque horizontal gira o modelo e o gesto vertical percorre a seção. Sem WebGL 2 um renderizador de software mantém a interação com iluminação simplificada. Com redução de movimento a câmera permanece estável.
+O modelo é um estudo histórico do Colt Paterson 940 do projeto anterior, com fotografia exterior do Metropolitan Museum of Art, 57.166.1, Open Access, https://www.metmuseum.org/art/collection/search/24841. Não reproduz mecanismos internos e não foi extraído do jogo. Three.js sob licença MIT.
+Primeira luz reúne 13 fotografias. Após a sequência dourada, o mosaico abre fotografias por clique ou toque. Atalhos da prévia por parâmetros ?ver=luz, ?ver=colt e ?ver=mosaico.
+O ZIP já está pronto para abrir. Para recompilar o módulo 3D após editar src/experience.js, instale three@0.187.0 e esbuild@0.28.2 via npm na pasta extraída e execute node src/build.cjs.
+
+
+Após o Colt, a seção Fogueira apresenta seis fotografias. A rolagem faz cada foto descer e queimar. Depois de pegar fogo, o papel termina de queimar mesmo com a rolagem parada. O menu e o parâmetro ?ver=fogueira levam direto à cena. Em Primeira luz, a faixa sobe sem paradas entre as 13 imagens.

@@ -1,0 +1,14 @@
+{
+  "name": "red-dead-2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.cjs",
+    "build": "node src/build.cjs",
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
