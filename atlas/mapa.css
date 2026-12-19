@@ -29,7 +29,7 @@
 #mapa .overview .place:not(:hover,:focus-visible,[aria-pressed=true]) span{display:none}
 #mapa .compass{position:absolute;top:5%;right:4%;width:clamp(62px,6vw,104px);text-align:center;font:bold 16px Georgia;pointer-events:none}
 #mapa .compass svg{stroke-width:1;height:auto}
-#mapa .frontier{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+#mapa .frontier{position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate}
 #mapa .frontier:after{z-index:6;opacity:.62}
 #mapa .terrain{isolation:isolate}
 #mapa .compass{top:6%;right:5%}
@@ -82,11 +82,11 @@
 }
 /* The album overlaps the final screen so its real cover receives the ink. */
 @media(prefers-reduced-motion:no-preference){
- #mapa{margin-bottom:-100svh}
+ #mapa{margin-bottom:-100dvh}
  #gangue .album.arriving{pointer-events:none;mask:url(../css/ink.png) var(--sweep,100%) 50% / 280% 100% no-repeat}
 }
 @media(prefers-reduced-motion:reduce){
- #mapa{height:100svh}
+ #mapa{height:100dvh}
  #mapa .manual-photo .landscape{animation:none}
  #mapa .atlas-help{font-size:0}
  #mapa .atlas-help:after{content:'Arraste para explorar';font-size:12px}

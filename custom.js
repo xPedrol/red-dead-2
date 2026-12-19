@@ -67,11 +67,18 @@ track.onplay=()=>{
 }
 track.onpause=()=>button.textContent='♫ Som'
 document.addEventListener('click',e=>{
-const shot=e.target.closest('[data-art]');if(shot){e.preventDefault();e.stopImmediatePropagation();view(+shot.dataset.art,false);return}const a=e.target.closest('a[href^="#"],.contact__item')
+const shot=e.target.closest('[data-art]');if(shot){e.preventDefault();e.stopImmediatePropagation();view(+shot.dataset.art,false);return}const a=e.target.closest('a[href^="#"]')
 if(!a)return
 e.preventDefault();e.stopImmediatePropagation()
-const href=a.getAttribute('href')||['#inicio','#diario','trailer.mp4'][[...document.querySelectorAll('.contact__item')].indexOf(a)]
-if(href==='trailer.mp4'){let v=document.querySelector('.player__video');v.requestFullscreen();v.play();return}
+const href=a.getAttribute('href')
+if(a.classList.contains('contact__item')){
+ const destination=document.querySelector(href)
+ window.main.scroller.scrollTop(destination.getBoundingClientRect().top+scrollY)
+ // Returning from Night can leave the gallery inert until the next scroll event.
+ if(destination.inert)draw()
+ destination.focus({preventScroll:true})
+ return
+}
 const go=()=>{const el=document.querySelector(href);const y=el.getBoundingClientRect().top+scrollY;const target=y+(el.id==='colt'?innerHeight*.45:el.id==='fogueira'?innerHeight*.5:el.id==='historia'?0:el.matches('.cinema')?innerHeight*(innerWidth>=1024?1:1.27):0);if(target>y&&innerWidth>=1024&&!el.matches(".cinema,#historia,#colt,#fogueira")){window.main.scroller.scrollTop(y+60);setTimeout(()=>window.main.scroller.scrollTop(target),190)}else window.main.scroller.scrollTop(target)};if(a.closest('.navbar__wrapper')){document.querySelector('.navbar__togglebar__toggle').click();setTimeout(go,1250)}else go()
 },true)
 
@@ -84,7 +91,25 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 
 if(intro.readyState>=1)intro.currentTime=0
 if(reel.readyState>=1)reel.currentTime=3.3
-document.addEventListener('click',e=>{if(e.target.closest('a[href="trailer.mp4"]')){e.preventDefault();e.stopImmediatePropagation();reel.requestFullscreen().catch(()=>{});reel.play()}},true)
+document.addEventListener('click',async event=>{
+ const link=event.target.closest('a[href="trailer.mp4"]')
+ if(!link||!document.fullscreenEnabled)return
+ event.preventDefault()
+ event.stopImmediatePropagation()
+ try{
+  await reel.requestFullscreen()
+ }catch{
+  location.assign(link.href)
+  return
+ }
+ if(document.fullscreenElement!==reel)return
+ try{
+  await reel.play()
+ }catch(error){
+  if(error.name==='AbortError'||document.fullscreenElement!==reel)return
+  location.assign(link.href)
+ }
+},true)
 
 
 
@@ -101,8 +126,8 @@ function draw(){
  if(node.id==='noite'&&box.top>height)node.previousElementSibling.removeAttribute('inert')
  if(box.top>height||box.bottom<0)continue
  let t=-box.top/height,wide=innerWidth>=1024,p=smooth(clamp(wide?t/.8:(t+.96)/1.01)),m=smooth(clamp(wide?(t-1.25)/.85:(t-1.35)/1.03)),tilt=node.id==='ouro'?-1:1
- // Static portrait layouts have no pinned last frame behind the incoming video.
- if(wide&&node.id==='ouro'&&!pinnedPortraits.matches)p=1
+ // The wipe needs the final portrait to stay pinned behind the incoming video.
+ if(node.id==='ouro'&&!pinnedPortraits.matches)p=1
  // Without a pinned backdrop the night frame must be visible as soon as it enters.
  if(node.id==='noite'&&(!wide||reduce))p=1
  let v=node.querySelector('video'),show=t<(wide?3.2:2.41)&&t>-.95&&box.bottom>0&&!reduce

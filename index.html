@@ -35,14 +35,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 <link id="essential" href="css/essential.css" rel="preload stylesheet" as="style">
 
-<script id="common-js" src="js/common.js" defer="true"></script><script id="vendors-common" src="js/vendors-common.js" defer="true"></script><script id="preloader" src="js/preloader.js?v=5" defer="true"></script>
+<script id="common-js" src="js/common.js" defer="true"></script><script id="vendors-common" src="js/vendors-common.js" defer="true"></script><script id="preloader" src="js/preloader.js?v=6" defer="true"></script>
 
 
 
 
 
 	<script>window.manifest={};window.baseURL=window.themeURL=new URL(".",location.href).href.slice(0,-1)</script>
-<style>#music{position:fixed;right:1.7rem;bottom:11rem;z-index:99999;color:#fff;background:#850805;border:0;padding:.7rem;cursor:pointer;font:700 13px Arial;writing-mode:vertical-rl;transform:rotate(180deg)}.contact-forms{display:none!important}.hero__player video{object-fit:cover;width:100%;height:100%}</style><link rel="stylesheet" href="atlas/mapa.css">
+<style>#music{position:fixed;right:1.7rem;bottom:11rem;z-index:99999;color:#fff;background:#850805;border:0;padding:.7rem;cursor:pointer;font:700 13px Arial;writing-mode:vertical-rl;transform:rotate(180deg)}.contact-forms{display:none!important}.hero__player video{object-fit:cover;width:100%;height:100%}</style><link rel="stylesheet" href="atlas/mapa.css?v=2">
 <link rel="stylesheet" href="css/darkroom.css">
 </head>
 
@@ -485,7 +485,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<div class="wrapper">
 					<main class="root-section">
 
-						<section class="hero sticky-root" data-component="hero" id="inicio" ignoreloader="">
+						<section class="hero sticky-root" data-component="hero" id="inicio" tabindex="-1" ignoreloader="">
 
 	<div class="hero__wrapper full-section-mobile sticky">
 
@@ -645,7 +645,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </section>
 
 <section class="cinema" id="ouro" aria-label="A hora dourada"><div class="screen"><div class="frame"><video src="ouro.mp4" muted="" playsinline="" loop="" preload="none" poster="startouro.jpg"></video><img class="still" src="4.jpg" style="object-position:59% center" alt="A hora dourada"><div class="seam"></div></div><div class="edge"></div></div></section><section id="mosaico" aria-label="Mosaico"><div class="montage"><button data-pick="0" aria-label="Ampliar Mata"><img src="foto72.jpg" alt="" style="object-position:49% center"></button><button data-pick="1" aria-label="Ampliar Montanhas"><img src="foto78.jpg" alt="" style="object-position:52% center"></button><button data-pick="2" aria-label="Ampliar Luz de janela"><img src="fotops4.jpg" alt="" style="object-position:61% center"></button><button data-pick="3" aria-label="Ampliar Neblina"><img src="foto40.jpg" alt="" style="object-position:50% center"></button><button data-pick="4" aria-label="Ampliar Fogueira"><img src="fotops15.jpg" alt="" style="object-position:47% center"></button><button data-pick="5" aria-label="Ampliar Arthur"><img src="fotops3.jpg" alt="" style="object-position:47% center"></button></div></section>
-<section class="photo-lab" id="diario" aria-labelledby="lab-title">
+<section class="photo-lab" id="diario" tabindex="-1" aria-labelledby="lab-title">
  <div class="darkroom">
   <header><h2 id="lab-title">Luz <span>&amp;</span> Sombra</h2></header>
   <div class="negatives">
@@ -696,7 +696,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 	<div class="contact__wrapper full-section-mobile sticky">
 		<div class="contact__main-content">
-								<div class="contact__item contact__item--red" data-component="contact-list-item">
+								<a href="#inicio" aria-label="Início" class="contact__item contact__item--red" data-component="contact-list-item">
 						<div class="contact__item__wrapper">
 							<div class="contact__container">
 								<svg class="contact__ic contact__ic" viewBox="0 0 187 181">
@@ -734,8 +734,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								</svg>
 							</div>
 						</div>
-					</div>
-								<div class="contact__item contact__item--blue" data-component="contact-list-item">
+					</a>
+								<a href="#diario" aria-label="Galeria" class="contact__item contact__item--blue" data-component="contact-list-item">
 						<div class="contact__item__wrapper">
 							<div class="contact__container">
 								<svg class="contact__ic contact__ic" viewBox="0 0 187 181">
@@ -773,8 +773,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								</svg>
 							</div>
 						</div>
-					</div>
-								<div class="contact__item contact__item--orange" data-component="contact-list-item">
+					</a>
+								<a href="trailer.mp4" aria-label="Trailer" class="contact__item contact__item--orange" data-component="contact-list-item">
 						<div class="contact__item__wrapper">
 							<div class="contact__container">
 								<svg class="contact__ic contact__ic" viewBox="0 0 187 181">
@@ -812,7 +812,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 								</svg>
 							</div>
 						</div>
-					</div>
+					</a>
 					</div>
 
 		<div class="timezone-bar disable">
@@ -898,4 +898,4 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 
 
-<audio loop="" preload="auto" src="ms.mp3"></audio><button id="music">♫ Som</button><dialog id="viewer" aria-label="Galeria"><img alt=""><button aria-label="Fechar" class="exit">×</button><button aria-label="Anterior" class="prev">←</button><button aria-label="Próxima" class="next">→</button><output></output></dialog><script src="custom.js?v=6"></script><script src="experience.js?v=3"></script><script src="atlas/mapa.js"></script></body></html><!-- Cache served by breeze CACHE (Desktop) - Last modified: Fri, 18 Dec 2026 17:04:08 GMT -->
+<audio loop="" preload="auto" src="ms.mp3"></audio><button id="music">♫ Som</button><dialog id="viewer" aria-label="Galeria"><img alt=""><button aria-label="Fechar" class="exit">×</button><button aria-label="Anterior" class="prev">←</button><button aria-label="Próxima" class="next">→</button><output></output></dialog><script src="custom.js?v=7"></script><script src="experience.js?v=3"></script><script src="atlas/mapa.js"></script></body></html><!-- Cache served by breeze CACHE (Desktop) - Last modified: Fri, 18 Dec 2026 17:04:08 GMT -->

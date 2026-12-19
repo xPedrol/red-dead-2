@@ -98,7 +98,8 @@ html[data-template=homepage] .root .wrapper main .about__title{white-space:nowra
 .tag3d span{color:#ff603e}
 @media(max-width:1023px){
 #historia{height:800svh}#colt{height:700svh;margin-bottom:0}
-.wall,.exhibit{height:100svh}
+/* Follow the visible screen while keeping the long scroll tracks stable. */
+.wall,.exhibit{height:100dvh}
 .wall h2{padding:15svh 12vw 5vh 5vw;font-size:18vw}
 .brand3d{top:18vh;left:5vw;font-size:18vw}
 .legend,.plate{left:5vw;right:5vw;bottom:5svh;display:grid;grid-template-columns:1fr auto;gap:6px}
@@ -123,7 +124,7 @@ html[data-template=homepage] .root .wrapper main .about__title{white-space:nowra
 }
 @media(max-width:1023px){
 #mosaico{height:260svh;margin:0}
-.montage{height:100svh}
+.montage{height:100dvh}
 #mosaico button{width:53%;height:33%;left:-2%;top:6%}
 #mosaico button:nth-child(even){left:50%}
 #mosaico button:nth-child(3),#mosaico button:nth-child(4){top:37%}
@@ -159,7 +160,7 @@ html,body,body *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2
 #historia{height:800vh;scroll-snap-type:none}
 #historia .prints img{transition:none!important}
 #fogueira{position:relative;height:650svh;pointer-events:none;color:#ffecd1}
-.hearth{position:sticky;top:0;height:100svh;overflow:hidden;background:#1c0e09;isolation:isolate;clip-path:polygon(0 var(--cutL,100%),100% var(--cutR,100%),100% 100%,0 100%);pointer-events:auto}
+.hearth{position:sticky;top:0;height:100dvh;overflow:hidden;background:#1c0e09;isolation:isolate;clip-path:polygon(0 var(--cutL,100%),100% var(--cutR,100%),100% 100%,0 100%);pointer-events:auto}
 .hearth-stage,.hearth-stage canvas,.hearth-shade,.horizons,.horizons img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .horizons img{object-position:50% 45%}
 .hearth-shade{background:linear-gradient(to bottom,#170a0a48 0%,#13060912 26%,#100a0aae 59%,#0c0808f8 84%,#090606 100%),radial-gradient(ellipse at center,transparent 25%,#0904088a)}
@@ -217,14 +218,14 @@ html[data-template=homepage] .root .wrapper main .stories{--pin-spacing:2.1;--pi
  .leaf:after{background:linear-gradient(transparent 42%,#190100ab 78%,#190100e6)}
 }
 @media(prefers-reduced-motion:no-preference) and (min-height:600px), (prefers-reduced-motion:no-preference) and (min-aspect-ratio: 3/2) and (min-height:475px){
- #gangue.bound{height:calc(100svh + clamp(1350px, 187.5svh, 1800px))}
+ #gangue.bound{height:calc(100dvh + clamp(1350px, 187.5svh, 1800px))}
  @media(min-width:1024px){
-  #gangue.bound{height:calc(100svh + clamp(1350px, 187.5svh, 1800px) + 100vh)}
+  #gangue.bound{height:calc(100dvh + clamp(1350px, 187.5svh, 1800px) + 100vh)}
   /* Overlap the pinned portrait and the extra screen reserved for the wipe. */
-  #gangue.bound + #ouro{margin-top:calc(-100svh - 100vh)}
+  #gangue.bound + #ouro{margin-top:calc(-100dvh - 100vh)}
  }
- .bound .album{position:sticky;top:0;height:100svh}
- .bound .leaf{position:absolute;inset:0;opacity:0}
+ .bound .album{position:sticky;top:0;height:100dvh}
+ .bound .leaf{position:absolute;inset:0;height:100%;opacity:0}
  .bound .leaf.open{opacity:1;z-index:1}
  .bound .ink{position:absolute;inset:0;background:url(pigment.png) 100% 50% / 280% 100% no-repeat;opacity:0;pointer-events:none}
  .bound.inking .ink{opacity:1;z-index:4}
@@ -282,6 +283,37 @@ body.at-sunset :is(.navbar,#music):not(:focus-within){opacity:0!important;visibi
   height: 44px;
 }
 .navbar__togglebar__toggle svg { padding: 15px 12px; }
+.navbar__link:focus-visible,
+.contact__item:focus-visible {
+  outline: 3px solid var(--aths-special);
+  outline-offset: -3px;
+}
+.contact__item--orange:focus-visible {
+  outline-color: var(--black);
+}
+@media (max-width: 1024px) {
+  .navbar__link {
+    min-height: 24px;
+  }
+}
+@media (max-width: 1024px) and (max-height: 600px),
+       (max-width: 1024px) and (min-aspect-ratio: 3/5) {
+  .navbar__box__navs-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: safe center;
+    padding-top: calc(44px + var(--global-padding));
+    height: 100%;
+    overflow-y: auto;
+  }
+  .navbar__main {
+    --font-size: min(15vw, 12dvh);
+    translate: none;
+  }
+  .navbar__social {
+    position: static;
+  }
+}
 @media (min-width: 1025px) {
   body { --navbar-padding: var(--content-padding); }
 }
