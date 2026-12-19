@@ -12,27 +12,28 @@ requestFullscreen(){return this.v.requestFullscreen()}
 }
 const track=document.querySelector('audio'),button=document.querySelector('#music')
 track.volume=.08;track.defaultPlaybackRate=.92;track.playbackRate=.92;track.preservesPitch=true
-const hero=document.querySelector('#inicio')
-button.disabled=true
+const musicGestures=new AbortController()
 function startMusic(){
   track.play().catch(()=>{if(track.paused)button.textContent='♫ Som'})
 }
-function onOpening(){
-  if(scrollY<=0||document.querySelector('.main-preloader'))return
-  const openingProgress=Number(hero.style.getPropertyValue('--orange-mask-progress'))
-  if(!(openingProgress>0))return
-  openingObserver.disconnect()
-  button.disabled=false
+function unlockMusic(event){
+  if(button.contains(event.target)||!track.paused)return
   startMusic()
 }
-const openingObserver=new MutationObserver(onOpening)
-openingObserver.observe(hero,{attributes:true,attributeFilter:['style']})
-const loader=document.querySelector('.main-preloader')
-if(loader)openingObserver.observe(loader.parentNode,{childList:true})
-onOpening()
-button.onclick=()=>{if(track.paused)startMusic();else track.pause()}
-track.onplay=()=>{button.textContent='Ⅱ Pausar'}
+for(const type of ['pointerdown','touchend','keydown','click']){
+  document.addEventListener(type,unlockMusic,{capture:true,passive:true,signal:musicGestures.signal})
+}
+button.onclick=()=>{
+  musicGestures.abort()
+  if(track.paused)startMusic()
+  else track.pause()
+}
+track.onplay=()=>{
+  musicGestures.abort()
+  button.textContent='Ⅱ Pausar'
+}
 track.onpause=()=>button.textContent='♫ Som'
+startMusic()
 document.addEventListener('click',e=>{
 const shot=e.target.closest('[data-art]');if(shot){e.preventDefault();e.stopImmediatePropagation();view(+shot.dataset.art,false);return}const a=e.target.closest('a[href^="#"],.contact__item')
 if(!a)return

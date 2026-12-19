@@ -26,15 +26,7 @@ function animate(){
   $('.plate output').textContent=String(Math.min(13,idx+1+(k>.55?1:0))).padStart(2,'0')+' / 13'
  }
  let box=colt.getBoundingClientRect()
- if(box.top<innerHeight*3&&box.bottom>0&&!loading){loading=true;init().catch(err=>{
- console.warn(err);render3d=null
- stage.querySelector('.orbitHint')?.remove()
- const retry=document.createElement('button')
- retry.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#791008;color:white;padding:18px'
- retry.textContent='Recarregar modelo 3D'
- retry.onclick=()=>{retry.remove();loading=false;request()}
- $('.model').replaceChildren(retry)
- })}
+ if(box.top<innerHeight*6&&box.bottom>0&&!loading)loadModel()
  if(box.top>innerHeight||box.bottom<0)return
  const p=now=cl(-box.top/(box.height-stage.offsetHeight))
  let q=p*5
@@ -45,10 +37,35 @@ function animate(){
 }
 function request(){if(!requested){requested=true;requestAnimationFrame(animate)}}
 addEventListener('resize',request);addEventListener('scroll',request,{passive:true});animate()
-async function init(){
+async function loadModel(){
+ loading=true
+ const root=$('.model')
+ root.setAttribute('aria-busy','true')
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   await init(attempt===2)
+   root.removeAttribute('aria-busy')
+   request()
+   return
+  }catch(error){
+   console.warn('Paterson',error)
+   render3d=null
+   stage.querySelector('.orbitHint')?.remove()
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)))
+  }
+ }
+ root.removeAttribute('aria-busy')
+ const retry=document.createElement('button')
+ retry.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#791008;color:white;padding:18px'
+ retry.textContent='Recarregar modelo 3D'
+ retry.onclick=()=>{retry.remove();loadModel()}
+ root.replaceChildren(retry)
+}
+async function init(useSoftware){
  const root=$('.model')
  let renderer
- try{
+ if(useSoftware)renderer=software()
+ else try{
   const canvas=document.createElement('canvas')
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})
   if(!context)throw new Error('WebGL unavailable')
