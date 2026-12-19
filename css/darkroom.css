@@ -1,0 +1,83 @@
+.photo-lab{position:relative;height:100svh;color:#ffe6bc;--print:min(40vw,61svh)}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+ /* Overlap the approaching night screen and its pinned wipe. */
+ .photo-lab{height:660vh}
+ .photo-lab + .cinema{margin-top:-200vh}
+}
+#diario .darkroom{
+ position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 43%,#67361766,#090504 80%),
+ repeating-linear-gradient(90deg,#140b07 0 3px,#754329 4px,#442314 9px,#30170e 17vw)
+}
+.darkroom:before,.darkroom:after{content:"";position:absolute;inset:0;pointer-events:none}
+.darkroom:before{background:url(wood.svg);mix-blend-mode:soft-light;opacity:.46}
+.darkroom:after{background:linear-gradient(#7e1006,transparent);opacity:var(--entry,0)}
+.photo-lab header{position:absolute;z-index:3;pointer-events:none;top:16%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+#lab-title{font:400 min(10vw,14svh)/1.15 Oeste,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em;text-shadow:0 5px 20px #160800}
+#lab-title span{color:#ed5029;font-size:.83em}
+.negatives{position:absolute;top:calc(54% - var(--print)*.38);width:100%}
+.clothesline{position:relative;display:flex;width:max-content;gap:calc(var(--print)*.11);padding:0 calc(50vw - var(--print)/2)}
+.clothesline:before{
+ content:"";position:absolute;top:-4px;left:0;width:100%;height:6px;border-radius:50%;
+ background:repeating-linear-gradient(60deg,#49301c 0,#bc925f 3px,#38210e 5px);
+ box-shadow:0 2px 2px #160702,0 18px 8px #13060099
+}
+#diario [data-art]{
+ position:relative;display:block;box-sizing:border-box;width:var(--print);padding:calc(var(--print)*.032);
+ background:linear-gradient(115deg,#b79970eb,#fce9bff5 38%,#e1c292ef),url(wood.svg);
+ color:#341e13;cursor:zoom-in;
+ transform-origin:50% 0;rotate:var(--angle);box-shadow:6px 26px 28px #0e0402bd,inset 0 0 14px #63351788;
+ border-radius:1% .45% .8% .3% / .4% 1% .6% 1%;transition:filter .55s,scale .45s;filter:brightness(.67)
+}
+#diario [data-art]:before{
+ content:"";position:absolute;left:48%;top:-9%;width:3.6%;height:19%;z-index:1;
+ background:linear-gradient(transparent 44%,#362110 45%,#a0825b 48%,#321a0a 52%,transparent 54%),
+ linear-gradient(90deg,#543017,#b48348 19%,#e8c38a 31%,#b78245 82%,#693c18 85%);
+ border-radius:10% 10% 4% 4%;box-shadow:3px 5px 5px #1b0905a8;rotate:-5deg
+}
+#diario [data-art] img{display:block;width:100%;aspect-ratio:1.6;height:auto;object-fit:cover;filter:sepia(1) brightness(.25);transition:filter 1.25s}
+#diario [data-art].exposed img{filter:sepia(.65) saturate(.74) contrast(1.1)}
+#diario [data-art] span{display:block;font:italic calc(var(--print)*.062)/1.4 "Segoe Print","Bradley Hand",Georgia,serif;margin-top:2%;rotate:-2deg}
+#diario [data-art]:is(.current,:hover,:focus-visible){filter:brightness(1);z-index:1}
+#diario [data-art]:is(:hover,:focus-visible){scale:1.045}
+#diario [data-art]:hover img{filter:sepia(.2)}
+#diario button:focus-visible{outline:3px solid #ff703c}
+.lamp{
+ position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:radial-gradient(circle max(52svh,54vw) at var(--x,50%) var(--y,54%),
+  #ffbd5c19,transparent 31%,#10080457 62%,#090403a3);
+}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+ .lamp{
+  background:radial-gradient(circle min(42vw,65svh) at var(--x,50%) var(--y,54%),
+   #ffca7038,#ffac380d 20%,#180b0529 39%,#0c050371 63%,#070302ad 100%);
+ }
+ .darkroom:has(:focus-visible) .lamp{opacity:.35}
+}
+.lamp i{position:absolute;border-radius:50%;background:#ffd690;box-shadow:0 0 5px #ffac40}
+#diario .lab-nav,#diario a{position:absolute;bottom:6%;height:46px;display:flex;align-items:center;gap:24px;z-index:3;font:16px Georgia,serif;letter-spacing:.12em}
+.lab-nav{white-space:nowrap;left:50%;translate:-50% 0}
+.lab-nav b{color:#ff8850}
+#diario .lab-nav button{font:25px Arial;color:inherit;cursor:pointer;border:1px solid #ffda9e80;border-radius:50%;width:46px;height:46px}
+#diario a{right:6%;color:inherit;text-transform:uppercase}
+#diario .lab-nav button:hover{background:#a72a12}
+@media(prefers-reduced-motion:no-preference){
+ #diario [data-art]{animation:swing 5s ease-in-out infinite alternate}
+ #diario [data-art]:nth-child(even){animation-delay:-4s}
+ @keyframes swing{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+}
+@media(max-aspect-ratio:1/1){
+ #diario{--print:min(78vw,60svh)}
+ #lab-title{font-size:14vw}
+ #diario header{top:22%}
+ #diario a{bottom:1%;font-size:12px}
+ #diario .lab-nav{bottom:12%}
+}
+@media(max-width:1023px),(prefers-reduced-motion:reduce){
+ .negatives{top:0;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .clothesline{top:calc(54% - var(--print)*.38)}
+ #diario [data-art]{scroll-snap-align:center}
+ #diario header{pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){#diario [data-art],#diario [data-art] img{transition:none}}
+@media(max-height:520px){#diario .lab-nav,#diario a{bottom:1%;height:36px}#diario .lab-nav button{height:34px;width:34px;font-size:18px}}

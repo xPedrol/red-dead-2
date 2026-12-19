@@ -72,7 +72,7 @@ if(!a)return
 e.preventDefault();e.stopImmediatePropagation()
 const href=a.getAttribute('href')||['#inicio','#diario','trailer.mp4'][[...document.querySelectorAll('.contact__item')].indexOf(a)]
 if(href==='trailer.mp4'){let v=document.querySelector('.player__video');v.requestFullscreen();v.play();return}
-const go=()=>{const el=document.querySelector(href);const y=el.getBoundingClientRect().top+scrollY;const target=y+(el.id==='colt'?innerHeight*.45:el.id==='fogueira'?innerHeight*.5:el.id==='historia'?0:el.matches('.cinema')?innerHeight*(innerWidth>=1024?1:1.27):innerWidth>=1024&&href==='#diario'?el.offsetHeight*.405:0);if(target>y&&innerWidth>=1024&&!el.matches(".cinema,#historia,#colt,#fogueira")){window.main.scroller.scrollTop(y+60);setTimeout(()=>window.main.scroller.scrollTop(target),190)}else window.main.scroller.scrollTop(target)};if(a.closest('.navbar__wrapper')){document.querySelector('.navbar__togglebar__toggle').click();setTimeout(go,1250)}else go()
+const go=()=>{const el=document.querySelector(href);const y=el.getBoundingClientRect().top+scrollY;const target=y+(el.id==='colt'?innerHeight*.45:el.id==='fogueira'?innerHeight*.5:el.id==='historia'?0:el.matches('.cinema')?innerHeight*(innerWidth>=1024?1:1.27):0);if(target>y&&innerWidth>=1024&&!el.matches(".cinema,#historia,#colt,#fogueira")){window.main.scroller.scrollTop(y+60);setTimeout(()=>window.main.scroller.scrollTop(target),190)}else window.main.scroller.scrollTop(target)};if(a.closest('.navbar__wrapper')){document.querySelector('.navbar__togglebar__toggle').click();setTimeout(go,1250)}else go()
 },true)
 
 const reel=document.querySelector('.player__video')
@@ -98,14 +98,22 @@ function draw(){
  ticking=false
  for(const node of cinema){
  const box=node.getBoundingClientRect(),height=node.firstElementChild.offsetHeight
+ if(node.id==='noite'&&box.top>height)node.previousElementSibling.removeAttribute('inert')
  if(box.top>height||box.bottom<0)continue
  let t=-box.top/height,wide=innerWidth>=1024,p=smooth(clamp(wide?t/.8:(t+.96)/1.01)),m=smooth(clamp(wide?(t-1.25)/.85:(t-1.35)/1.03)),tilt=node.id==='ouro'?-1:1
  // Static portrait layouts have no pinned last frame behind the incoming video.
  if(wide&&node.id==='ouro'&&!pinnedPortraits.matches)p=1
+ // Without a pinned backdrop the night frame must be visible as soon as it enters.
+ if(node.id==='noite'&&(!wide||reduce))p=1
  let v=node.querySelector('video'),show=t<(wide?3.2:2.41)&&t>-.95&&box.bottom>0&&!reduce
  if(show&&v.paused)v.play().catch(()=>{})
  if(!show&&!v.paused)v.pause()
  let vars={in1:140-178*p-tilt*17,in2:140-178*p+tilt*17,lip:Math.sin(p*Math.PI)*9,a:-28+158*m+tilt*19,b:-28+158*m-tilt*19,line:Math.sin(m*Math.PI)*5}
+ // Disable covered controls as the wipe crosses the gallery, including keyboard focus.
+ if(node.id==='noite'){
+  const covered=wide&&!reduce&&Math.min(vars.in1,vars.in2)<100
+  node.previousElementSibling.toggleAttribute('inert',covered)
+ }
  for(let key in vars)node.style.setProperty('--'+key,vars[key]+'%')
  node.style.setProperty('--mix',m);node.style.setProperty('--rise',(1-m)*100+'%')
  node.style.setProperty('--zoom',1+.07*clamp(wide?(t-.9)/1.6:(t-1.4)/2.3))
@@ -121,9 +129,20 @@ const viewer=document.querySelector('#viewer'),frames=[...document.querySelector
 let inMosaic=false;function view(i,fromMosaic=inMosaic){inMosaic=fromMosaic;const frames=inMosaic?[...document.querySelectorAll(".montage button")]:[...document.querySelectorAll("[data-art]")];
  current=(i+frames.length)%frames.length
  const frame=frames[current],image=viewer.querySelector('img')
- image.src=frame.querySelector('img').src;image.alt=inMosaic?frame.ariaLabel.slice(8):frame.querySelector('h4').textContent.trim()
+ image.src=frame.querySelector('img').src;image.alt=inMosaic?frame.ariaLabel.slice(8):frame.querySelector('span').textContent.trim()
  viewer.querySelector('output').textContent=(current+1)+' / '+frames.length
- if(!viewer.open){viewer.showModal();window.main.scroller.paused(true)}
+ if(!viewer.open){
+  const rect=frame.getBoundingClientRect()
+  viewer.showModal()
+  window.main.scroller.paused(true)
+  if(!inMosaic&&!reduce){
+   const x=rect.left+rect.width/2-innerWidth/2,y=rect.top+rect.height/2-innerHeight/2
+   image.animate([
+    {transform:'translate('+x+'px,'+y+'px) scale('+rect.width/innerWidth+') rotate('+frame.style.getPropertyValue('--angle')+')',filter:'sepia(1)'},
+    {transform:'none',filter:'none'}
+   ],{duration:530,easing:'cubic-bezier(.22,.7,.2,1)'})
+  }
+ }
 }
 viewer.querySelector('.prev').onclick=()=>view(current-1)
 viewer.querySelector('.next').onclick=()=>view(current+1)
@@ -221,3 +240,81 @@ addEventListener('resize',turnPage)
 stillAlbum.addEventListener('change',turnPage)
 pinnedPortraits.addEventListener('change',()=>{turnPage();draw()})
 turnPage()
+
+function setupDarkroom(){
+ const section=document.querySelector('#diario')
+ const rail=section.querySelector('.negatives')
+ const line=rail.firstElementChild
+ const lamp=section.querySelector('.lamp')
+ const count=section.querySelector('b')
+ const native=matchMedia('(max-width:1023px),(prefers-reduced-motion:reduce)')
+ const last=frames.length-1
+ let index=-1,step,travel
+ function measure(){
+  step=frames[1].offsetLeft-frames[0].offsetLeft
+  travel=section.nextElementSibling.getBoundingClientRect().top-section.getBoundingClientRect().top-section.firstElementChild.offsetHeight
+  render()
+ }
+ function render(){
+  const box=section.getBoundingClientRect()
+  if(box.top>innerHeight||box.bottom<0)return
+  if(!step||(!native.matches&&!travel))return
+  const position=native.matches?rail.scrollLeft/step:clamp(-box.top/travel)*last
+  line.style.transform=native.matches?'':'translate3d('+(-position*step)+'px,0,0)'
+  section.style.setProperty('--entry',reduce?0:clamp(box.top/innerHeight))
+  const next=Math.round(position)
+  if(next!==index){
+   frames[index]?.classList.remove('current')
+   index=next
+   frames[index]?.classList.add('current')
+   count.textContent=String(index+1).padStart(2,'0')
+  }
+ }
+ function select(i){
+  const target=(i+frames.length)%frames.length
+  if(native.matches)rail.scrollTo({left:target*step,behavior:reduce?'instant':'smooth'})
+  else window.main.scroller.scrollTop(section.getBoundingClientRect().top+scrollY+travel*target/last)
+ }
+ section.querySelectorAll('.lab-nav button').forEach((btn,i)=>btn.onclick=()=>select(index+(i?1:-1)))
+ const expose=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('exposed')
+   expose.unobserve(entry.target)
+  }
+ },{threshold:.12})
+ frames.forEach((photo,i)=>{
+  expose.observe(photo)
+  photo.onfocus=()=>{if(photo.matches(':focus-visible')&&!viewer.open&&index!==i)select(i)}
+ })
+ if(!reduce){
+  let pointerFrame=0
+  lamp.parentElement.onpointermove=e=>{
+   if(e.pointerType==='touch')return
+   cancelAnimationFrame(pointerFrame)
+   pointerFrame=requestAnimationFrame(()=>{
+    const y=e.clientY-lamp.getBoundingClientRect().top
+    lamp.style.setProperty('--x',e.clientX+'px')
+    lamp.style.setProperty('--y',y+'px')
+   })
+  }
+  lamp.parentElement.onpointerleave=()=>{
+   cancelAnimationFrame(pointerFrame)
+   lamp.removeAttribute('style')
+  }
+  for(let i=0;i<42;i++){
+   const mote=document.createElement('i')
+   const size=1+Math.random()*2
+   mote.style.cssText='width:'+size+'px;height:'+size+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%'
+   lamp.append(mote)
+   mote.animate([{opacity:0},{opacity:.65,offset:.5},{opacity:0,transform:'translate(35px,-14vh)'}],
+    {duration:6000+Math.random()*7000,delay:-Math.random()*12000,iterations:Infinity})
+  }
+ }
+ addEventListener('scroll',render,{passive:true})
+ rail.addEventListener('scroll',render,{passive:true})
+ addEventListener('resize',measure)
+ new ResizeObserver(measure).observe(line)
+ native.addEventListener('change',measure)
+ measure()
+}
+setupDarkroom()

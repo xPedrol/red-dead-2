@@ -63,7 +63,7 @@ html[data-template=homepage] .root .wrapper main .about__title{white-space:nowra
 
 @media(min-width:1024px){
 #sol{margin-top:-50vh;height:330vh}
-#noite{margin-top:34vh}
+
 #ouro{margin-top:0}
 #diario [data-art]{pointer-events:auto}
 }
@@ -103,7 +103,7 @@ html[data-template=homepage] .root .wrapper main .about__title{white-space:nowra
 .marks,.lines3d{grid-row:2;grid-column:1/-1}
 }
 
-#mosaico{position:relative;height:320vh;margin-bottom:-100vh;pointer-events:none}
+#mosaico{position:relative;height:320vh;pointer-events:none}
 .montage{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:auto;background:radial-gradient(ellipse at 68% 38%,#9e1c0d,#600402 77%);isolation:isolate}
 .montage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(78deg,transparent 0 1.5vw,#28070642 1.52vw 1.58vw);clip-path:polygon(56% 0,100% 0,100% 100%,73% 100%,48% 30%)}
 .montage button{position:absolute;display:block;overflow:hidden;background:#e6d6ba;border:clamp(3px,.41vw,8px) solid #ebdcc2;box-shadow:0 18px 32px #20020063;translate:0 var(--sway);rotate:var(--tilt);transition:scale .4s,box-shadow .4s,border-color .35s;cursor:pointer;padding:0}
