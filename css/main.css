@@ -38,6 +38,9 @@
 #viewer .next{right:2%;top:48%}
 #viewer output{font:15px Arial;bottom:4%;left:50%;translate:-50% 0}
 @media(max-width:1023px){
+/* Keep the opening video behind the incoming dawn wipe. */
+#inicio{--extra-height:100vh}
+#inicio + #sol{margin-top:-100vh}
 .cinema{height:365svh;margin-bottom:0}
 .screen{height:100svh}
 .print{clip-path:polygon(62% 0,100% 0,100% 100%,64% 100%,40% 30%)}
