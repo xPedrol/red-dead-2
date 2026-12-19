@@ -10,6 +10,29 @@ play(){return this.v.play()}
 async pause(){this.v.pause()}
 requestFullscreen(){return this.v.requestFullscreen()}
 }
+const menuButton=document.querySelector('.navbar__togglebar__toggle')
+const menuPanel=document.getElementById('site-menu')
+function syncMenu(){
+ const open=!menuPanel.classList.contains('disable-all')&&!menuPanel.classList.contains('hide')
+ menuButton.setAttribute('aria-expanded',String(open))
+ if(!open&&menuPanel.contains(document.activeElement))menuButton.focus({preventScroll:true})
+ menuPanel.inert=!open
+}
+new MutationObserver(syncMenu).observe(menuPanel,{attributes:true,attributeFilter:['class']})
+syncMenu()
+document.addEventListener('keydown',event=>{
+ if(menuPanel.inert)return
+ if(event.key==='Escape'){
+  event.preventDefault()
+  menuButton.click()
+  menuButton.focus({preventScroll:true})
+ }else if(event.key==='Tab'){
+  const targets=[menuButton,...menuPanel.querySelectorAll('a[href]')]
+  const index=targets.indexOf(document.activeElement)
+  event.preventDefault()
+  targets[(index+(event.shiftKey?-1:1)+targets.length)%targets.length].focus({preventScroll:true})
+ }
+})
 const track=document.querySelector('audio'),button=document.querySelector('#music')
 track.volume=.08;track.defaultPlaybackRate=.92;track.playbackRate=.92;track.preservesPitch=true
 const musicGestures=new AbortController()
@@ -67,6 +90,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a[href="trailer.mp4"]
 
 
 
+const pinnedPortraits=matchMedia('(prefers-reduced-motion:no-preference) and (min-width:1024px) and (min-height:600px), (prefers-reduced-motion:no-preference) and (min-width:1024px) and (min-aspect-ratio:3/2) and (min-height:475px)')
 const cinema=[...document.querySelectorAll('.cinema')],clamp=t=>Math.max(0,Math.min(1,t)),smooth=t=>t*t*(3-2*t)
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let ticking=false
@@ -76,6 +100,8 @@ function draw(){
  const box=node.getBoundingClientRect(),height=node.firstElementChild.offsetHeight
  if(box.top>height||box.bottom<0)continue
  let t=-box.top/height,wide=innerWidth>=1024,p=smooth(clamp(wide?t/.8:(t+.96)/1.01)),m=smooth(clamp(wide?(t-1.25)/.85:(t-1.35)/1.03)),tilt=node.id==='ouro'?-1:1
+ // Static portrait layouts have no pinned last frame behind the incoming video.
+ if(wide&&node.id==='ouro'&&!pinnedPortraits.matches)p=1
  let v=node.querySelector('video'),show=t<(wide?3.2:2.41)&&t>-.95&&box.bottom>0&&!reduce
  if(show&&v.paused)v.play().catch(()=>{})
  if(!show&&!v.paused)v.pause()
@@ -151,17 +177,16 @@ function selectLeaf(page){
  ],{duration:1000,fill:'both'})
  exposure.pause()
 }
+const book=album.firstElementChild
 function turnPage(){
  const bounds=album.getBoundingClientRect()
- const book=album.firstElementChild
- const height=leaves[0].offsetHeight
- const approach=stillAlbum.matches?0:clampProgress(bounds.top/height)
- book.style.translate='0 '+(-approach*height)+'px'
- book.style.opacity=1-smooth(clampProgress(approach/.68))
- book.style.visibility=approach>=.68?'hidden':'visible'
+ const approaching=!stillAlbum.matches&&bounds.top>0
+ book.classList.toggle('arriving',approaching)
+ book.style.translate=approaching?'0 '+(-Math.min(bounds.top,innerHeight))+'px':''
  if(stillAlbum.matches)return selectLeaf(-1)
  if(bounds.bottom<0||bounds.top>innerHeight)return
- const distance=bounds.height-album.firstElementChild.offsetHeight
+ // Exclude the extra screen used by the diagonal wipe into the golden hour.
+ const distance=bounds.height-book.offsetHeight-(pinnedPortraits.matches?innerHeight:0)
  if(distance<1)return selectLeaf(-1)
  // Keep the original spacing and the extra half-step on the last portrait.
  const position=clampProgress(-bounds.top/distance)*(leaves.length-.5)
@@ -194,4 +219,5 @@ album.classList.add('bound')
 addEventListener('scroll',turnPage,{passive:true})
 addEventListener('resize',turnPage)
 stillAlbum.addEventListener('change',turnPage)
+pinnedPortraits.addEventListener('change',()=>{turnPage();draw()})
 turnPage()

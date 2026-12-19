@@ -116,20 +116,10 @@ function halo(){
 export function camp(travel,startAt){
  const section=document.querySelector('#fogueira'),stage=section.firstElementChild,mount=stage.querySelector('.hearth-stage')
  const images=[...stage.querySelectorAll('.memories img')],hills=[...stage.querySelectorAll('.horizons img')]
- const woods=stage.querySelector('.woods'),legend=stage.querySelector('.legend')
- const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- // Reserve the final 1.6 screens for the dissolve, keeping all six cues in place.
- const photoShare=()=>reduce.matches?1:5.5/7.1
- let playing=false
- function playWoods(show){
-  if(playing===show)return
-  playing=show
-  if(show)woods.play().catch(()=>{})
-  else woods.pause()
- }
- const markers=images.map((_,i)=>{let el=document.createElement('button');el.ariaLabel='Fotografia '+(i+1);stage.querySelector('.campmarks').append(el);el.onclick=()=>travel(section,photoShare()*(i+.43)/6);return el})
- if(startAt==='fogueira'){const id=setInterval(()=>{if(window.main?.introFinished){clearInterval(id);travel(section,photoShare()*.068)}},80)}
+ const markers=images.map((_,i)=>{let el=document.createElement('button');el.ariaLabel='Fotografia '+(i+1);stage.querySelector('.campmarks').append(el);el.onclick=()=>travel(section,(i+.43)/6);return el})
+ if(startAt==='fogueira'){const id=setInterval(()=>{if(window.main?.introFinished){clearInterval(id);travel(section,.068)}},80)}
  let lastIndex=-1,lastU=0,consumed=0,activeTime=0,draw,active=false,frame=0,previous=0,sx=0,sy=0,mx=0,my=0
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  stage.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5})
  stage.addEventListener('pointerleave',()=>{mx=my=0})
  function update(t){
@@ -137,15 +127,7 @@ export function camp(travel,startAt){
   frame=requestAnimationFrame(update)
   if(t-previous<30)return
   previous=t
-  const r=section.getBoundingClientRect(),h=stage.offsetHeight,distance=(r.height-h)*photoShare()
-  const p=clamp(-r.top/distance),q=p*(hills.length-1)
-  const exit=reduce.matches?0:(-r.top-distance)/h
-  playWoods(!reduce.matches&&exit>-.65&&exit<1.6)
-  woods.style.opacity=smooth(exit/.72)
-  mount.style.opacity=1-smooth((exit-.05)/.84)
-  legend.style.opacity=1-smooth(exit/.22)
-  legend.inert=exit>=.22
-  if(exit>=.9)return
+  const r=section.getBoundingClientRect(),h=stage.offsetHeight,p=clamp(-r.top/(r.height-h)),q=p*(hills.length-1)
   const entrance=innerWidth<1024?1:smooth(p*20)
   stage.style.setProperty('--cutL',100-entrance*125+'%');stage.style.setProperty('--cutR',123-entrance*125+'%')
   hills.forEach((im,i)=>{
@@ -163,13 +145,7 @@ export function camp(travel,startAt){
   stage._emberTime=t;lastU=u;lastIndex=index
   draw(reduce.matches?1:t*.001,images[index],index,Math.max(u,consumed),p,reduce.matches?0:sx,reduce.matches?0:sy)
  }
-
- const io=new IntersectionObserver(([entry])=>{
-  active=entry.isIntersecting
-  cancelAnimationFrame(frame)
-  if(active)frame=requestAnimationFrame(update)
-  else playWoods(false)
- },{rootMargin:'120px'})
+ const io=new IntersectionObserver(([e])=>{active=e.isIntersecting;cancelAnimationFrame(frame);if(active)frame=requestAnimationFrame(update)},{rootMargin:'120px'})
  io.observe(section)
 }
 function build(mount){

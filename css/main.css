@@ -17,7 +17,6 @@
 .clients__texts{align-self:flex-end}
 .clients__logos__swiper__slide{aspect-ratio:1.55!important;overflow:hidden;clip-path:polygon(0 3%,98% 0,100% 97%,2% 100%)}
 .clients__logos img{inset:0;object-fit:cover!important;width:100%!important;height:100%!important}
-.woods{opacity:0;pointer-events:none;background:#140d08 url(../startmata.jpg) center/cover}
 .about__title{color:#fff0d9}
 .final-art{opacity:.33;mix-blend-mode:multiply;object-position:75% 40%;pointer-events:none}
 .cinema{height:420vh;position:relative;margin-bottom:-100vh;pointer-events:none;--accent:#ff603e}
@@ -65,7 +64,7 @@ html[data-template=homepage] .root .wrapper main .about__title{white-space:nowra
 @media(min-width:1024px){
 #sol{margin-top:-50vh;height:330vh}
 #noite{margin-top:34vh}
-#ouro{margin-top:22vh}
+#ouro{margin-top:0}
 #diario [data-art]{pointer-events:auto}
 }
 .footer__main-wrapper .final-art{mix-blend-mode:normal;opacity:.47;filter:saturate(.9) brightness(.74)}
@@ -157,7 +156,7 @@ html,body,body *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2
 
 #historia{height:800vh;scroll-snap-type:none}
 #historia .prints img{transition:none!important}
-#fogueira{position:relative;height:810svh;margin-bottom:-100svh;pointer-events:none;color:#ffecd1}
+#fogueira{position:relative;height:650svh;pointer-events:none;color:#ffecd1}
 .hearth{position:sticky;top:0;height:100svh;overflow:hidden;background:#1c0e09;isolation:isolate;clip-path:polygon(0 var(--cutL,100%),100% var(--cutR,100%),100% 100%,0 100%);pointer-events:auto}
 .hearth-stage,.hearth-stage canvas,.hearth-shade,.horizons,.horizons img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .horizons img{object-position:50% 45%}
@@ -188,12 +187,8 @@ html[data-template=homepage] .root .wrapper main .stories{--pin-spacing:2.1;--pi
 @media(min-width:1024px){#mosaico{height:240vh}}
 
 /* Rostos do Oeste */
-#gangue{position:relative;color:#ffedcf;pointer-events:auto}
-.album{overflow:hidden;background:#350705}
-@media(prefers-reduced-motion:reduce){
- #fogueira{height:650svh;margin-bottom:0}
- .woods{display:none}
-}
+#gangue{position:relative;color:#ffedcf;pointer-events:none}
+.album{overflow:hidden}
 .leaf{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding-left:10vw;height:100svh;background:#bd1a0b}
 .leaf:before,.leaf:after{content:"";position:absolute;inset:0;z-index:-1}
 .leaf:before{background:var(--scene) center/cover;filter:grayscale(1);mix-blend-mode:multiply;opacity:.84}
@@ -221,6 +216,11 @@ html[data-template=homepage] .root .wrapper main .stories{--pin-spacing:2.1;--pi
 }
 @media(prefers-reduced-motion:no-preference) and (min-height:600px), (prefers-reduced-motion:no-preference) and (min-aspect-ratio: 3/2) and (min-height:475px){
  #gangue.bound{height:calc(100svh + clamp(1350px, 187.5svh, 1800px))}
+ @media(min-width:1024px){
+  #gangue.bound{height:calc(100svh + clamp(1350px, 187.5svh, 1800px) + 100vh)}
+  /* Overlap the pinned portrait and the extra screen reserved for the wipe. */
+  #gangue.bound + #ouro{margin-top:calc(-100svh - 100vh)}
+ }
  .bound .album{position:sticky;top:0;height:100svh}
  .bound .leaf{position:absolute;inset:0;opacity:0}
  .bound .leaf.open{opacity:1;z-index:1}
@@ -265,7 +265,14 @@ body.at-sunset :is(.navbar,#music):not(:focus-within){opacity:0!important;visibi
 }
 .navbar__togglebar__logo { width: 38px; height: auto; }
 .navbar__togglebar__tip { display: none; }
+.navbar__togglebar__toggle:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.navbar__togglebar__toggle__wrapper{inset:0}
+.navbar__togglebar__toggle svg{inset:0}
 .navbar__togglebar__toggle {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
   position: relative;
   top: auto;
   translate: none;

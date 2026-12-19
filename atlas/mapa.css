@@ -1,0 +1,102 @@
+#mapa{
+ --ink:#211a13;--cream:#f1dfbb;--red:#ad2116;--side:clamp(335px,29vw,510px);
+ position:relative;isolation:isolate;height:960svh;overflow:clip;background:#d2b18a;color:var(--ink);
+ font:16px Georgia,serif;pointer-events:auto;user-select:none;text-transform:none
+}
+#mapa *{box-sizing:border-box}
+#mapa button,#mapa a{color:inherit;cursor:pointer!important;pointer-events:auto}
+#mapa button{background:none;border:none;padding:0;font:inherit}
+#mapa :focus-visible{outline:3px solid #d17130;outline-offset:3px}
+#mapa svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+#mapa .terrain{position:absolute;inset:0;touch-action:pan-y;cursor:grab!important;overflow:hidden;background:#e3c399}
+#mapa .terrain.dragging{cursor:grabbing!important}
+#mapa .paper,#mapa .pins{position:absolute;left:0;top:0;pointer-events:none}
+#mapa .paper{width:1000px;height:750px;transform-origin:0 0;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 2%,#000 98%,transparent);mask-composite:intersect;filter:contrast(1.45) saturate(.72) brightness(.97)}
+#mapa .paper img{display:block;width:100%;height:100%;max-width:none}
+#mapa .terrain:after,#mapa .frontier:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at center,transparent 44%,#54260638 95%,#29120077),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.32' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px;mix-blend-mode:multiply
+}
+#mapa .pins{z-index:1}
+#mapa .place{position:absolute;top:-18px;left:-18px;width:36px;height:36px;border-radius:50%;color:var(--cream);background:#241d16;box-shadow:0 0 0 2px #e9d2a8,0 2px 6px #29160277;display:grid;place-items:center}
+#mapa .place svg{width:60%;height:60%}
+#mapa .place span,#mapa .tools button,#mapa .map-tip,#mapa .atlas-next{background:#221c15;color:var(--cream)}
+#mapa .place span{position:absolute;top:calc(100% + 8px);font:400 15px/1 Oeste,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:5px 10px 6px;clip-path:polygon(1% 0,100% 2%,98% 98%,0 100%)}
+#mapa .place[aria-pressed=true],#mapa .place[aria-pressed=true] span,#mapa .place:hover,#mapa .place:hover span,#mapa .tools button:hover{background:var(--red);color:#fff0d3;z-index:3}
+#mapa .place[aria-pressed=true]:before{content:'';position:absolute;inset:-8px;border:2px solid var(--red);border-radius:50%;box-shadow:0 0 0 4px #a8251520}
+#mapa .place[aria-pressed=true] span{top:calc(100% + 14px);font-size:19px}
+#mapa .overview .place{top:-13px;left:-13px;width:26px;height:26px}
+#mapa .overview .place:not(:hover,:focus-visible,[aria-pressed=true]) span{display:none}
+#mapa .compass{position:absolute;top:5%;right:4%;width:clamp(62px,6vw,104px);text-align:center;font:bold 16px Georgia;pointer-events:none}
+#mapa .compass svg{stroke-width:1;height:auto}
+#mapa .frontier{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+#mapa .frontier:after{z-index:6;opacity:.62}
+#mapa .terrain{isolation:isolate}
+#mapa .compass{top:6%;right:5%}
+#mapa .route{position:absolute;inset:0;color:#9b180b;stroke-width:2.7}
+#mapa .route path{stroke-dasharray:1;stroke-dashoffset:1}
+#mapa .place{width:31px;height:31px;left:-15px;top:-15px}
+#mapa .place:not(:hover,:focus-visible,.active) span{display:none}
+#mapa .place.active,#mapa .place.active span{background:#ac170f;z-index:4}
+#mapa .place.active:before{content:'';position:absolute;inset:-9px;border:2px solid #a71a0f;border-radius:50%;box-shadow:0 0 0 4px #a8251520}
+#mapa .place.active span{top:calc(100% + 14px)}
+#mapa .outlaw,#mapa .destination,#mapa .wanted,#mapa .reputation,#mapa .atlas-help{position:absolute;pointer-events:none}
+#mapa .outlaw{left:6vw;top:50%;translate:0 -50%;color:#201710;mix-blend-mode:multiply}
+#mapa small,#mapa .atlas-help,#mapa .reputation{font:bold clamp(12px,1.12vw,21px)/1.2 'Courier New',monospace;letter-spacing:.13em;text-transform:uppercase}
+#mapa .outlaw h2,#mapa .destination h3,#mapa .wanted,#mapa .atlas-next,#mapa .atlas-return{font:400 min(14.2vw,27svh)/.97 Oeste,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+#mapa .outlaw h2{margin-top:3svh}
+#mapa .outlaw em{color:#c12110;font-style:normal}
+#mapa .atlas-help{bottom:6%;left:6vw;font-size:clamp(11px,.92vw,16px);letter-spacing:.05em}
+#mapa .atlas-next,#mapa .atlas-return{position:absolute;font-size:clamp(18px,1.6vw,32px);bottom:5%;right:6vw;padding:8px 12px;background:#211a13;color:#ffe8c3;letter-spacing:.025em}
+#mapa .atlas-return{left:6vw;right:auto;bottom:auto;top:14%;background:#a21a0e}
+#mapa .atlas-next:hover,#mapa .atlas-return:hover{background:#b82714}
+#mapa .landscape{position:absolute;inset:0;pointer-events:none;visibility:hidden;mask:url(../css/ink.png) 100% 50% / 280% 100% no-repeat}
+#mapa .landscape{background:#211710}
+#mapa .landscape img{width:100%;height:100%;object-fit:cover;filter:sepia(.22) contrast(1.08)}
+#mapa .landscape:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#120400ca,transparent 67%),linear-gradient(90deg,#17060065,transparent 70%)}
+#mapa .destination{bottom:15%;left:6vw;z-index:1;color:#ffebc8}
+#mapa .destination small{display:inline-block;background:#ad190e;padding:6px 10px;rotate:-2deg}
+#mapa .destination h3{font-size:min(15vw,26vh);margin:2.5svh 0}
+#mapa .destination p{font:italic clamp(18px,2vw,34px)/1.15 Georgia,serif}
+#mapa .wanted{top:18%;right:14%;color:#b4190d;text-align:center;opacity:0;filter:drop-shadow(1px 1px 0 #f8d9a9aa)}
+#mapa .wanted strong{font:400 min(4.4vw,8vh)/1 Oeste,Impact,sans-serif;display:block;border: .08em solid;padding:.08em .15em;outline:.022em solid;outline-offset:.045em;letter-spacing:.035em}
+#mapa .wanted span{display:block;font-size:min(9vw,15svh);margin-top:.09em}
+#mapa .reputation{left:6vw;bottom:6%;display:flex;align-items:center;gap:20px;opacity:0;color:#ffeac2;text-shadow:0 1px 4px #000,0 0 8px #000}
+#mapa .reputation div{height:7px;width:clamp(145px,17vw,300px);position:relative;background:linear-gradient(90deg,#98150b,#d73319 42%,#99816a 50%,#e5d1ac 58%,#fff0d3);outline:2px solid #20160e}
+#mapa .reputation i{position:absolute;top:50%;translate:-50% -50%;border:1px solid;border-radius:50%;padding:4px 5px;background:#20160e;font:15px/1 Georgia}
+#mapa .manual-photo .landscape{animation:ink-visit .65s ease-out}
+@keyframes ink-visit{from{mask-position:100% 50%}to{mask-position:0% 50%}}
+@media(max-aspect-ratio: 10/11){
+ #mapa .outlaw{top:25%;left:7%}
+ #mapa .outlaw h2{font-size:22vw;margin-top:12px}
+ #mapa .compass{width:13vw;top:15%}
+ #mapa .atlas-help{width:48%;line-height:1.6;bottom:5%}
+ #mapa .place{width:27px;height:27px;top:-13px;left:-13px}
+ #mapa .wanted{top:23%;right:9%}
+ #mapa .wanted strong{font-size:8vw}
+ #mapa .wanted span{font-size:16vw}
+ #mapa .destination h3{font-size:15vw}
+ #mapa .reputation{gap:10px;font-size:11px}
+ #mapa .reputation div{width:30vw}
+ #mapa .atlas-next{font-size:15px}
+}
+/* The album overlaps the final screen so its real cover receives the ink. */
+@media(prefers-reduced-motion:no-preference){
+ #mapa{margin-bottom:-100svh}
+ #gangue .album.arriving{pointer-events:none;mask:url(../css/ink.png) var(--sweep,100%) 50% / 280% 100% no-repeat}
+}
+@media(prefers-reduced-motion:reduce){
+ #mapa{height:100svh}
+ #mapa .manual-photo .landscape{animation:none}
+ #mapa .atlas-help{font-size:0}
+ #mapa .atlas-help:after{content:'Arraste para explorar';font-size:12px}
+}
+#mapa .place[hidden],#mapa .atlas-return[hidden]{display:none}
+#mapa .punctures{pointer-events:none;position:absolute;right:10%;top:28%;width:5vw;height:12vh;opacity:0}
+#mapa .punctures i{position:absolute;width:clamp(30px,3.6vw,80px);aspect-ratio:1;background:radial-gradient(circle,#180c04 19%,#72401d 22%,#c7a06b 26%,#352416 30%,transparent 65%);clip-path:polygon(4% 22%,36% 31%,52% 0,63% 32%,99% 19%,73% 48%,98% 69%,64% 65%,61% 98%,45% 70%,15% 92%,30% 58%,0 49%,29% 43%)}
+#mapa .punctures i:nth-child(2){top:43%;left:30%;rotate:40deg}
+#mapa .punctures i:nth-child(3){top:105%;left:-100%;rotate:75deg;scale:.85}
+@media(max-aspect-ratio:10/11){#mapa .punctures{right:5%;height:8vh}}
+#mapa .exploring .terrain{touch-action:none}
+#mapa .exploring .place:hover span{display:block}
+#mapa .terrain:active{cursor:grabbing!important}
